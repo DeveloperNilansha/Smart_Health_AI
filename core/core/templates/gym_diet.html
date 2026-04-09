@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container-fluid">
+    <h4 class="mb-3">💪 Gym & Diet Planning</h4>
+
+    <ul class="nav nav-tabs mb-3" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="manual-tab" data-bs-toggle="tab" data-bs-target="#manual" role="tab">Manual</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="voice-tab" data-bs-toggle="tab" data-bs-target="#voice" role="tab">🎤 Voice</button>
+        </li>
+    </ul>
+
+    <div class="tab-content">
+
+        <!-- MANUAL INPUT TAB -->
+        <div class="tab-pane fade show active" id="manual" role="tabpanel">
+            <div class="card p-4">
+                <h6>Select Your Goal</h6>
+                
+                <div class="row g-3 mt-2">
+                    <div class="col-md-6">
+                        <label class="form-label">Fitness Goal</label>
+                        <select id="fitness_goal" class="form-select">
+                            <option value="">Choose Goal</option>
+                            <option value="weight_loss">⚖️ Weight Loss</option>
+                            <option value="muscle">💪 Build Muscle</option>
+                            <option value="stamina">🏃 Increase Stamina</option>
+                            <option value="tone">✨ Toning & Shape</option>
+                            <option value="flexibility">🧘 Flexibility & Yoga</option>
+                            <option value="general">⚡ General Health</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Activity Level</label>
+                        <select id="activity_level" class="form-select">
+                            <option value="">Choose Level</option>
+                            <option value="sedentary">Sedentary (Little exercise)</option>
+                            <option value="light">Light (1-3 days/week)</option>
+                            <option value="moderate">Moderate (3-5 days/week)</option>
+                            <option value="active">Very Active (6-7 days/week)</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Diet Preference</label>
+                        <select id="diet_pref" class="form-select">
+                            <option value="">Choose Diet</option>
+                            <option value="veg">Vegetarian</option>
+                            <option value="nonveg">Non-Vegetarian</option>
+                            <option value="vegan">Vegan</option>
+                            <option value="mixed">Mixed</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Health Condition</label>
+                        <select id="health_condition" class="form-select">
+                            <option value="">Choose Condition</option>
+                            <option value="normal">No Issues</option>
+                            <option value="thyroid">Thyroid</option>
+                            <option value="diabetes">Diabetes</option>
+                            <option value="pcod">PCOD</option>
+                            <option value="asthma">Asthma</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary mt-4" onclick="analyzeGymDiet()">📊 Get Plan</button>
+            </div>
+        </div>
+
+        <!-- VOICE TAB -->
+        <div class="tab-pane fade" id="voice" role="tabpanel">
+            <div class="card p-4">
+                <h6>Describe Your Goal 🎤</h6>
+                <p class="text-muted">Choose language and tell us about your fitness goals</p>
+
+                <div class="d-flex gap-2 flex-wrap mt-3">
+                    <button class="btn btn-warning" onclick="startGymDietMic('en')">🎤 English</button>
+                    <button class="btn btn-warning" onclick="startGymDietMic('hi')">🎤 हिंदी</button>
+                    <button class="btn btn-warning" onclick="startGymDietMic('ur')">🎤 اردو</button>
+                    <button class="btn btn-warning" onclick="startGymDietMic('bh')">🎤 भोजपुरी</button>
+                </div>
+
+                <p class="text-muted mt-3" id="gymVoiceStatus">Ready to listen</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===== RESULTS ===== -->
+    <div class="card mt-4 p-4">
+        <h6>💡 Personalized Plan</h6>
+        <div id="gymResult" class="mt-3 alert alert-info">
+            <p class="text-muted">Select option above to get your fitness plan</p>
+        </div>
+
+        <!-- PIE CHART ANALYSIS -->
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <h6>📊 Weekly Schedule (Pie Chart)</h6>
+                <canvas id="gymPieChart" width="200" height="200"></canvas>
+            </div>
+            <div class="col-md-6">
+                <h6>📅 Per Day Breakdown</h6>
+                <div id="perDayAnalysis" class="alert alert-light">
+                    <p class="text-muted">Plan will show here</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex gap-2 flex-wrap mt-3">
+            <button class="btn btn-secondary btn-sm" onclick="speakGymDiet('en')">🔊 Listen English</button>
+            <button class="btn btn-secondary btn-sm" onclick="speakGymDiet('hi')">🔊 हिंदी सुनें</button>
+            <button class="btn btn-secondary btn-sm" onclick="speakGymDiet('ur')">🔊 اردو سنیں</button>
+            <button class="btn btn-secondary btn-sm" onclick="speakGymDiet('bh')">🔊 भोजपुरी सुनें</button>
+        </div>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{% static 'js/gym.js' %}"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+{% endblock %}

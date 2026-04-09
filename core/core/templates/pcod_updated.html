@@ -1,0 +1,136 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container-fluid">
+
+<h4 class="mb-3">🩺 PCOD Care - Holistic Management</h4>
+
+<div class="card p-4">
+
+<h6>Select Your Symptom</h6>
+
+<div class="row g-3 mt-2">
+
+<div class="col-md-6">
+<label class="form-label">Main Issue</label>
+
+<select id="pcodProblem" class="form-select">
+
+<option value="">Choose Issue</option>
+
+<option value="irregular">Irregular Periods</option>
+<option value="weight">Weight Gain</option>
+<option value="hair">Excess Hair Growth</option>
+<option value="acne">Acne / Skin Issues</option>
+<option value="fertility">Fertility Issues</option>
+<option value="mood">Mood Swings</option>
+
+</select>
+
+</div>
+
+
+<div class="col-md-6">
+
+<label class="form-label">Diet Type</label>
+
+<select id="dietType" class="form-select">
+
+<option value="veg">Vegetarian</option>
+<option value="nonveg">Non Vegetarian</option>
+
+</select>
+
+</div>
+
+</div>
+
+<button class="btn btn-primary mt-4" onclick="analyzePCOD()">
+📊 Get Advice
+</button>
+
+</div>
+
+
+
+<div class="card mt-4 p-4">
+
+<h6>💡 Expert Guidance</h6>
+
+<div id="pcodResult" class="alert alert-info mt-3">
+
+Select issue and click analyze
+
+</div>
+
+
+<div class="row mt-4">
+
+<div class="col-md-6">
+
+<h6>Hormone Imbalance Score</h6>
+
+<div id="hormoneScore" class="alert alert-warning">
+
+Score not calculated
+
+</div>
+
+</div>
+
+
+<div class="col-md-6">
+
+<h6>Monthly Cycle Tracker</h6>
+
+<input type="date" id="lastPeriod" class="form-control">
+
+<button class="btn btn-sm btn-secondary mt-2" onclick="trackCycle()">
+
+Track Cycle
+
+</button>
+
+<p id="cycleResult" class="mt-2 text-muted"></p>
+
+</div>
+
+</div>
+
+
+<div class="mt-4">
+
+<h6>PCOD Diet Chart</h6>
+
+<ul id="dietList"></ul>
+
+</div>
+
+
+<div class="mt-4">
+
+<h6>Exercise Recommendation</h6>
+
+<ul id="exerciseList"></ul>
+
+</div>
+
+
+<div style="height:250px;max-width:400px;margin-top:20px">
+
+<canvas id="riskChart"></canvas>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="{% static 'js/pcod.js' %}"></script>
+
+{% endblock %}

@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container-fluid">
+    <h4 class="mb-3">🩸 Period Care & Menstrual Health</h4>
+
+    <ul class="nav nav-tabs mb-3" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="manual-tab" data-bs-toggle="tab" data-bs-target="#manual" role="tab">Manual</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="voice-tab" data-bs-toggle="tab" data-bs-target="#voice" role="tab">🎤 Voice</button>
+        </li>
+    </ul>
+
+    <div class="tab-content">
+
+        <!-- MANUAL INPUT TAB -->
+        <div class="tab-pane fade show active" id="manual" role="tabpanel">
+            <div class="card p-4">
+                <h6>Select Your Concern</h6>
+                
+                <div class="row g-3 mt-2">
+                    <div class="col-md-6">
+                        <label class="form-label">Cycle Status</label>
+                        <select id="cycleStatus" class="form-select">
+                            <option value="">Choose Status</option>
+                            <option value="regular">Regular Cycle</option>
+                            <option value="irregular">Irregular Cycle</option>
+                            <option value="delayed">Delayed Period</option>
+                            <option value="heavy">Heavy Bleeding</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Main Concern</label>
+                        <select id="periodProblem" class="form-select">
+                            <option value="">Choose Problem</option>
+                            <option value="pain">🤕 Menstrual Pain/Cramps</option>
+                            <option value="heavy">🔴 Heavy Bleeding</option>
+                            <option value="irregular">⏰ Irregular Cycle</option>
+                            <option value="pms">😤 PMS Symptoms</option>
+                            <option value="mood">😢 Mood Swings</option>
+                            <option value="fatigue">😴 Fatigue/Weakness</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary mt-4" onclick="analyzePeriod()">📊 Get Advice</button>
+            </div>
+        </div>
+
+        <!-- VOICE TAB -->
+        <div class="tab-pane fade" id="voice" role="tabpanel">
+            <div class="card p-4">
+                <h6>Tell Your Concern 🎤</h6>
+                <p class="text-muted">Choose language and speak your period-related concern</p>
+
+                <div class="d-flex gap-2 flex-wrap mt-3">
+                    <button class="btn btn-warning" onclick="startPeriodMic('en')">🎤 English</button>
+                    <button class="btn btn-warning" onclick="startPeriodMic('hi')">🎤 हिंदी</button>
+                    <button class="btn btn-warning" onclick="startPeriodMic('ur')">🎤 اردو</button>
+                    <button class="btn btn-warning" onclick="startPeriodMic('bh')">🎤 भोजपुरी</button>
+                </div>
+
+                <p class="text-muted mt-3" id="periodVoiceStatus">Ready to listen</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===== RESULTS ===== -->
+    <div class="card mt-4 p-4">
+        <h6>💡 Expert Advice</h6>
+        <div id="periodResult" class="mt-3 alert alert-info">
+            <p class="text-muted">Select option above to get advice</p>
+        </div>
+
+        <div class="d-flex gap-2 flex-wrap mt-3">
+            <button class="btn btn-secondary btn-sm" onclick="speakPeriod('en')">🔊 Listen English</button>
+            <button class="btn btn-secondary btn-sm" onclick="speakPeriod('hi')">🔊 हिंदी सुनें</button>
+            <button class="btn btn-secondary btn-sm" onclick="speakPeriod('ur')">🔊 اردو سنیں</button>
+            <button class="btn btn-secondary btn-sm" onclick="speakPeriod('bh')">🔊 भोजपुरी सुनें</button>
+        </div>
+    </div>
+
+</div>
+
+<script src="{% static 'js/period.js' %}"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+{% endblock %}

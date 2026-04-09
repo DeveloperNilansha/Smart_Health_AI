@@ -1,0 +1,44 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+{% csrf_token %}
+
+
+
+<div class="container mt-5">
+    <div class="card p-4 mx-auto" style="max-width:500px;">
+        <h4 class="text-center">Create Your Profile</h4>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <input type="text" name="name" class="form-control mb-3" placeholder="Your Name" required>
+
+            <select name="gender" class="form-select mb-3" required>
+                <option value="">Select Gender</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+            </select>
+
+            <input type="number" name="age" class="form-control mb-3" placeholder="Your Age" min="1" max="120" required>
+
+            <select name="age_group" class="form-select mb-3" required>
+                <option value="">Select Age Group</option>
+                <option value="1-18">1–18</option>
+                <option value="19-30">19–30</option>
+                <option value="30-50">30–50</option>
+                <option value="50+">50+</option>
+            </select>
+            <input type="number" name="height"class="form-control mb-3"placeholder="Height (cm)"required>
+            
+            <input type="number" name="weight"class="form-control mb-3"placeholder="Weight (kg)"required>
+
+            <button class="btn btn-primary w-100">Continue</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+

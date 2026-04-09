@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="mb-0">💪 Gym & Diet Planning</h4>
+        <small class="text-muted">Gender: <strong>{{ gender }}</strong> | Age: <strong>{{ age }}</strong></small>
+    </div>
+
+    <ul class="nav nav-tabs mb-3" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="manual-tab" data-bs-toggle="tab" data-bs-target="#manual" role="tab">Manual</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="voice-tab" data-bs-toggle="tab" data-bs-target="#voice" role="tab">🎤 Voice</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="history-tab" data-bs-toggle="tab" data-bs-target="#history" role="tab">📋 History</button>
+        </li>
+    </ul>
+
+    <div class="tab-content">
+
+        <!-- MANUAL INPUT TAB -->
+        <div class="tab-pane fade show active" id="manual" role="tabpanel">
+            <div class="card p-4">
+                <h6>Fitness & Diet Goals</h6>
+                
+                <div class="row g-3 mt-2">
+                    <div class="col-md-6">
+                        <label class="form-label">Main Goal</label>
+                        <select id="gymGoal" class="form-select">
+                            <option value="">Choose Goal</option>
+                            <option value="weightloss">📉 Weight Loss</option>
+                            <option value="musclegain">💪 Muscle Gain</option>
+                            <option value="fitness">🏃 General Fitness</option>
+                            <option value="strength">🦾 Strength Training</option>
+                            <option value="endurance">🏃‍♀️ Endurance</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Activity Level</label>
+                        <select id="activity" class="form-select">
+                            <option value="">Select Activity</option>
+                            <option value="sedentary">Sedentary</option>
+                            <option value="light">Light Activity</option>
+                            <option value="moderate">Moderate Activity</option>
+                            <option value="very">Very Active</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary mt-4" onclick="analyzeGym()">📊 Get Plan</button>
+            </div>
+        </div>
+
+        <!-- VOICE TAB -->
+        <div class="tab-pane fade" id="voice" role="tabpanel">
+            <div class="card p-4">
+                <h6>Tell Your Fitness Goal 🎤</h6>
+                <p class="text-muted">Choose language and speak your fitness goal (only fitness-related questions will be answered)</p>
+
+                <div class="d-flex gap-2 flex-wrap mt-3">
+                    <button class="btn btn-warning" onclick="startGymMic('en')">🎤 English</button>
+                    <button class="btn btn-warning" onclick="startGymMic('hi')">🎤 हिंदी</button>
+                    <button class="btn btn-warning" onclick="startGymMic('ur')">🎤 اردو</button>
+                    <button class="btn btn-warning" onclick="startGymMic('bh')">🎤 भोजपुरी</button>
+                </div>
+
+                <p class="text-muted mt-3" id="gymVoiceStatus">Ready to listen</p>
+            </div>
+        </div>
+
+        <!-- HISTORY TAB -->
+        <div class="tab-pane fade" id="history" role="tabpanel">
+            <div class="card p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h6 class="mb-0">📋 Fitness Planning History</h6>
+                    <button class="btn btn-sm btn-danger" onclick="clearGymHistory()">🗑️ Clear All</button>
+                </div>
+                <ul id="gymHistoryList" class="list-group list-group-flush" style="max-height: 400px; overflow-y: auto;">
+                    <li class="list-group-item text-muted text-center py-3">No history yet</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===== RESULTS ===== -->
+    <div class="card mt-4 p-4">
+        <h6>💡 Fitness & Diet Advice</h6>
+        <div id="gymResult" class="mt-3 alert alert-info">
+            <p class="text-muted">Select option above to get your personalized plan</p>
+        </div>
+
+        <div class="d-flex gap-2 flex-wrap mt-3">
+            <button class="btn btn-secondary btn-sm" onclick="speakGym('en')">🔊 Listen English</button>
+            <button class="btn btn-secondary btn-sm" onclick="speakGym('hi')">🔊 हिंदी सुनें</button>
+            <button class="btn btn-secondary btn-sm" onclick="speakGym('ur')">🔊 اردو سنیں</button>
+            <button class="btn btn-secondary btn-sm" onclick="speakGym('bh')">🔊 भोजपुरी सुनें</button>
+        </div>
+
+        <div class="mt-3">
+            <button class="btn btn-success" onclick="saveGymConsultation()">💾 Save Plan</button>
+        </div>
+    </div>
+
+</div>
+
+<script src="{% static 'js/gym.js' %}"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+{% endblock %}

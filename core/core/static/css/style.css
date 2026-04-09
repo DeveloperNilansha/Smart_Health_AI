@@ -1,0 +1,23 @@
+body {
+    background:#f8f9fa;
+    color:#212529;
+    font-family: Arial, sans-serif;
+}
+
+.navbar {
+    background:#2BB0A6;
+}
+
+.card {
+    border-radius:14px;
+}
+
+.dark {
+    background:#121212;
+    color:#e0e0e0;
+}
+
+.dark .card {
+    background:#1f1f1f;
+    color:#fff;
+}

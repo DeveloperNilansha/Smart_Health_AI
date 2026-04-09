@@ -1,0 +1,159 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container-fluid mt-4">
+
+    <!-- ========== WELCOME ========== -->
+    <div class="card p-4 mb-4" style="background: #f0f4ff; border: 1px solid #e0e7ff; border-radius: 12px;">
+        <h4 class="mb-2" style="color: #2d3748; font-weight: 600;">
+            👋 <span data-key="welcome">Welcome</span>, {{ name }}!
+        </h4>
+        <p class="mb-0" style="color: #4a5568;">
+            <span data-key="age">Age</span>: <strong>{{ age }} years</strong> | 
+            <span data-key="gender">Gender</span>: <strong>{{ gender }}</strong>
+        </p>
+    </div>
+
+    <div class="row">
+
+        <!-- ========== LEFT : ALL MODULES ========== -->
+        <div class="col-md-8">
+
+            <div class="row g-4">
+
+                <!-- SKIN -->
+                <div class="col-md-4">
+                    <div class="card p-3 h-100 text-center" style="background: #f5f7fa; border: 1px solid #e2e8f0; border-radius: 10px;">
+                        <h6 style="color: #2d3748; font-weight: 600; margin-bottom: 10px;">🧴 <span data-key="skin">Skin Care</span></h6>
+                        <p class="small" data-key="skin_desc" style="color: #4a5568; margin-bottom: 15px;">
+                            Acne, spots, dark circles
+                        </p>
+                        <a href="/skin/" class="btn btn-sm" style="background: #4299e1; color: white; border: none;" data-key="start">Start</a>
+                    </div>
+                </div>
+
+                <!-- HAIR -->
+                <div class="col-md-4">
+                    <div class="card p-3 h-100 text-center" style="background: #fef5f5; border: 1px solid #fed7d7; border-radius: 10px;">
+                        <h6 style="color: #2d3748; font-weight: 600; margin-bottom: 10px;">💇 <span data-key="hair">Hair Care</span></h6>
+                        <p class="small" data-key="hair_desc" style="color: #4a5568; margin-bottom: 15px;">
+                            Hair fall, dandruff, dry hair
+                        </p>
+                        <a href="/hair/" class="btn btn-sm" style="background: #f56565; color: white; border: none;" data-key="start">Start</a>
+                    </div>
+                </div>
+
+                <!-- PERIOD (FEMALE ONLY) -->
+                {% if gender|lower == 'female' %}
+                <div class="col-md-4">
+                    <div class="card p-3 h-100 text-center" style="background: #fef0f7; border: 1px solid #fcc2d7; border-radius: 10px;">
+                        <h6 style="color: #2d3748; font-weight: 600; margin-bottom: 10px;">🩸 <span data-key="period">Period Care</span></h6>
+                        <p class="small" data-key="period_desc" style="color: #4a5568; margin-bottom: 15px;">Pain, cycle & hygiene</p>
+                        <a href="/period-care/" class="btn btn-sm" style="background: #ed64a6; color: white; border: none;" data-key="start">Start</a>
+                    </div>
+                </div>
+
+                <!-- PCOD (FEMALE ONLY) -->
+                <div class="col-md-4">
+                    <div class="card p-3 h-100 text-center" style="background: #fffaf0; border: 1px solid #fed7aa; border-radius: 10px;">
+                        <h6 style="color: #2d3748; font-weight: 600; margin-bottom: 10px;">💊 <span data-key="pcod">PCOD Care</span></h6>
+                        <p class="small" data-key="pcod_desc" style="color: #4a5568; margin-bottom: 15px;">Hormonal & lifestyle care</p>
+                        <a href="/pcod-care/" class="btn btn-sm" style="background: #f6ad55; color: white; border: none;" data-key="start">Start</a>
+                    </div>
+                </div>
+                {% endif %}
+
+               <!-- GYM (ONLY 18+ USERS) -->
+{% if age|add:"0" > 18 %}
+<div class="col-md-4">
+    <div class="card p-3 h-100 text-center" style="background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 10px;">
+        <h6 style="color: #2d3748; font-weight: 600; margin-bottom: 10px;">💪 <span data-key="gym">Gym & Diet</span></h6>
+        <p class="small" data-key="gym_desc" style="color: #4a5568; margin-bottom: 15px;">
+            Workout & diet planning
+        </p>
+        <a href="/gym-diet/" class="btn btn-sm" style="background: #0ea5e9; color: white; border: none;" data-key="start">Start</a>
+    </div>
+</div>
+{% endif %}
+
+{% if age|add:"0" <= 18 %}
+<div class="col-md-4">
+<div class="card p-3 h-100 text-center" style="background:#f0fff4;border:1px solid #bbf7d0;border-radius:10px;">
+<h6>🧃 Kids Health</h6>
+<p class="small">Common health issues in children</p>
+<a href="/kids-health/" class="btn btn-sm btn-success">Start</a>
+</div>
+</div>
+{% endif %}
+                <!-- DOCTOR -->
+                <div class="col-md-4">
+                    <div class="card p-3 h-100 text-center" style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px;">
+                        <h6 style="color: #2d3748; font-weight: 600; margin-bottom: 10px;">🩺 <span data-key="doctor">Virtual Doctor</span></h6>
+                        <p class="small" data-key="doctor_desc" style="color: #4a5568; margin-bottom: 15px;">
+                            Symptoms to advice
+                        </p>
+                        <a href="/virtual-doctor/" class="btn btn-sm" style="background: #16a34a; color: white; border: none;" data-key="consult">Consult</a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- INFO -->
+            <div class="card p-4 mt-4" style="background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 10px;">
+                <h6 style="font-weight: 600; color: #2d3748; margin-bottom: 15px;">ℹ️ <span data-key="how">How this dashboard helps you</span></h6>
+                <ul class="mb-0 small" style="color: #4a5568;">
+                    <li data-key="how_1" style="margin-bottom: 8px;">✅ Choose any health module that suits your needs</li>
+                    <li data-key="how_2" style="margin-bottom: 8px;">🎤 Use voice, camera or manual input for flexibility</li>
+                    <li data-key="how_3" style="margin-bottom: 8px;">🌐 Get advice in your preferred language</li>
+                    <li data-key="how_4">📋 Track your health history and progress</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- ========== RIGHT : PROFILE + HISTORY ========== -->
+        <div class="col-md-4">
+
+            <!-- PROFILE -->
+            <div class="card p-4 mb-3" style="background: #fffbeb; border: 1px solid #fcd34d; border-radius: 10px;">
+                <h6 style="color: #2d3748; font-weight: 600; margin-bottom: 12px;">👤 <span data-key="profile">Your Profile</span></h6>
+                <p class="mb-2" style="color: #4a5568;">
+                    <strong data-key="name">Name</strong>: <span style="color: #1f2937;">{{ name }}</span>
+                </p>
+                <p class="mb-2" style="color: #4a5568;">
+                    <strong data-key="age">Age</strong>: <span style="color: #1f2937;">{{ age }}</span>
+                </p>
+                <p class="mb-0" style="color: #4a5568;">
+                    <strong data-key="gender">Gender</strong>: <span style="color: #1f2937;">{{ gender }}</span>
+                </p>
+            </div>
+            <div class="card p-3 mt-3 text-center" style="border:1px solid #e5e7eb;border-radius:10px;">
+<h6>📄 Overall Health Report</h6>
+<p class="small">Download full health analysis</p>
+
+<a href="/download-health-report/" class="btn btn-success btn-sm">
+Download PDF
+</a>
+</div>
+
+            <!-- HISTORY -->
+            <div class="card p-3" style="border: 1px solid #e5e7eb; border-radius: 10px; background: #f9fafb;">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h6 class="mb-0" style="font-weight: 600; color: #2d3748;">📋 <span data-key="history">Health History</span></h6>
+                    <button class="btn btn-sm" onclick="clearAllHistory()" title="Delete all history" style="background: #ef4444; color: white; border: none; border-radius: 6px;">🗑️ Clear</button>
+                </div>
+
+                <ul id="historyList"
+                    class="list-group list-group-flush"
+                    style="max-height: 500px; overflow-y: auto;">
+                </ul>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<script src="{% static 'js/dashboard.js' %}"></script>
+{% endblock %}

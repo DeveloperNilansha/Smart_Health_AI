@@ -1,0 +1,167 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container-fluid">
+
+<h4 class="mb-3">🧒 Kids Health Assistant</h4>
+
+<!-- ===== TAB NAVIGATION ===== -->
+
+<ul class="nav nav-tabs mb-3" role="tablist">
+
+<li class="nav-item" role="presentation">
+<button class="nav-link active" data-bs-toggle="tab" data-bs-target="#manual" role="tab">
+Manual
+</button>
+</li>
+
+
+
+<li class="nav-item" role="presentation">
+<button class="nav-link" data-bs-toggle="tab" data-bs-target="#history" role="tab">
+📋 History
+</button>
+</li>
+
+</ul>
+
+<!-- ===== TAB CONTENT ===== -->
+
+<div class="tab-content">
+
+<!-- ================= MANUAL TAB ================= -->
+
+<div class="tab-pane fade show active" id="manual" role="tabpanel">
+
+<div class="card p-4">
+
+<h6>Select Child Health Details</h6>
+
+<div class="row g-3 mt-2">
+
+<div class="col-md-6">
+
+<label class="form-label">Health Problem</label>
+
+<select id="problem" class="form-select">
+
+<option value="">Choose Problem</option>
+
+<option value="cold">🤧 Cold</option>
+<option value="cough">😷 Cough</option>
+<option value="fever">🌡 Fever</option>
+<option value="dengue">🦟 Dengue</option>
+<option value="typhoid">🧫 Typhoid</option>
+<option value="malnutrition">🥗 Malnutrition</option>
+<option value="anemia">🩸 Anemia</option>
+<option value="asthma">🌬 Asthma</option>
+<option value="skin infection">🧴 Skin Infection</option>
+<option value="stomach problem">🤢 Stomach Problem</option>
+
+</select>
+
+</div>
+
+
+<div class="col-md-6">
+
+<label class="form-label">Since when?</label>
+
+<select id="duration" class="form-select">
+
+<option value="">Select Duration</option>
+
+<option value="1 day">1 Day</option>
+<option value="2-3 days">2-3 Days</option>
+<option value="1 week">1 Week</option>
+<option value="More than week">More than week</option>
+
+</select>
+
+</div>
+
+</div>
+
+<button class="btn btn-primary mt-4" onclick="analyzeKidsHealth()">
+📊 Analyze
+</button>
+
+</div>
+
+</div>
+
+
+
+<!-- ================= VOICE TAB ================= -->
+
+
+
+<!-- ================= HISTORY TAB ================= -->
+
+<div class="tab-pane fade" id="history" role="tabpanel">
+
+<div class="card p-4">
+
+<h6>📋 Consultation History</h6>
+
+<ul id="kidsHistory" class="list-group"></ul>
+
+<button class="btn btn-danger mt-3" onclick="clearKidsHistory()">
+Clear History
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- ================= RESULT SECTION ================= -->
+
+<div class="card mt-4 p-4">
+
+<h6>💡 Results & Advice</h6>
+
+<div id="resultBox" class="mt-3 alert alert-info">
+
+<p class="text-muted">
+Select option above to get advice
+</p>
+
+</div>
+
+
+<div id="mealPlan" class="mt-3"></div>
+
+
+<!-- ===== BAR GRAPH ===== -->
+
+<div style="height:250px; max-width:400px;">
+<canvas id="healthChart"></canvas>
+</div>
+
+
+
+<!-- ===== VOICE OUTPUT ===== -->
+
+
+
+<button class="btn btn-success mt-3" onclick="saveKidsHistory()">
+💾 Save Consultation
+</button>
+
+</div>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="{% static 'js/kids_health.js' %}"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+{% endblock %}

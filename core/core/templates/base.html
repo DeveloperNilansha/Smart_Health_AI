@@ -1,0 +1,70 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SmartHealth AI</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body id="body" data-user-name="{{ name }}" data-user-gender="{{ gender }}" data-user-age="{{ age }}">
+
+<!-- ✅ CSRF TOKEN (VERY IMPORTANT FOR API CALLS) -->
+{% csrf_token %}
+
+<!-- ✅ LOAD LANG.JS FIRST (BEFORE USING setLanguage) -->
+<script src="{% static 'js/lang.js' %}"></script>
+
+<!-- ✅ VERIFY LANG.JS LOADED -->
+<script>
+    window.addEventListener('load', function() {
+        console.log('🔍 BASE.HTML: Verifying lang.js loaded...');
+        console.log('  window.setLanguage:', typeof window.setLanguage);
+        console.log('  window.applyLanguage:', typeof window.applyLanguage);
+        console.log('  window.getLang:', typeof window.getLang);
+        console.log('  translations object:', typeof translations);
+        console.log('  langSelect dropdown:', document.getElementById('langSelect'));
+        
+        if (typeof window.setLanguage !== 'function') {
+            console.error('❌ CRITICAL: window.setLanguage is NOT a function!');
+        } else {
+            console.log('✅ window.setLanguage is ready for use');
+        }
+    });
+</script>
+
+<nav class="navbar navbar-expand-lg px-4">
+    <span class="navbar-brand fw-bold text-white">SmartHealth AI</span>
+
+    <div class="ms-auto d-flex gap-2 align-items-center">
+        <select id="langSelect" class="form-select w-auto">
+            <option value="en">English</option>
+            <option value="hi">Hindi</option>
+            <option value="ur">Urdu</option>
+            <option value="bh">Bhojpuri</option>
+        </select>
+
+<script src="{% static 'js/common.js' %}"></script>
+
+        <button id="themeBtn" class="btn btn-light btn-sm">🌙</button>
+    </div>
+</nav>
+
+<div class="container-fluid mt-4">
+    {% block content %}{% endblock %}
+    Made by Nilansha Pandey
+</div>
+
+<!-- ✅ STATIC JS - LANG.JS ALREADY LOADED AT TOP -->
+<script src="{% static 'js/module_history.js' %}"></script>
+<script src="{% static 'js/theme.js' %}"></script>
+<script src="{% static 'js/voice.js' %}"></script>
+<script src="{% static 'js/doctor.js' %}"></script>
+<script src="{% static 'js/history.js' %}"></script>
+
+
+</body>
+</html>

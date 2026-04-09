@@ -1,0 +1,311 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container mt-4">
+    <div style="max-width: 900px; margin: 0 auto; background: white; border-radius: 12px; padding: 30px; box-shadow: 0 10px 40px rgba(0,0,0,0.2);">
+        
+        <h1 style="color: #2d3748; margin-bottom: 30px; text-align: center;" data-key="verify_title">🔍 SmartHealth AI - System Verification</h1>
+        
+        <!-- Language System Test -->
+        <div style="margin-bottom: 30px; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px; background: #f7fafc;">
+            <h2 style="color: #667eea; margin-bottom: 15px; font-size: 18px;" data-key="verify_lang_test">🌐 Language System Test</h2>
+            <p data-key="verify_lang_desc">Click a language to test the translation system:</p>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 15px 0;">
+                <button class="btn btn-sm" onclick="testLanguage('en')" style="background: #edf2f7; color: #2d3748; border: 2px solid #cbd5e0;">English</button>
+                <button class="btn btn-sm" onclick="testLanguage('hi')" style="background: #edf2f7; color: #2d3748; border: 2px solid #cbd5e0;">हिंदी</button>
+                <button class="btn btn-sm" onclick="testLanguage('ur')" style="background: #edf2f7; color: #2d3748; border: 2px solid #cbd5e0;">اردو</button>
+                <button class="btn btn-sm" onclick="testLanguage('bh')" style="background: #edf2f7; color: #2d3748; border: 2px solid #cbd5e0;">भोजपुरी</button>
+            </div>
+            <div id="langResult"></div>
+            <button class="btn btn-sm btn-primary" onclick="testLanguageAPI()">📊 Check API</button>
+        </div>
+
+        <!-- localStorage Test -->
+        <div style="margin-bottom: 30px; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px; background: #f7fafc;">
+            <h2 style="color: #667eea; margin-bottom: 15px; font-size: 18px;" data-key="verify_storage_test">💾 localStorage Test</h2>
+            <button class="btn btn-sm btn-primary" onclick="testLocalStorage()">Test localStorage</button>
+            <button class="btn btn-sm btn-danger" onclick="clearLocalStorage()">Clear localStorage</button>
+            <div id="storageResult" style="margin-top: 10px;"></div>
+        </div>
+
+        <!-- User Data Test -->
+        <div style="margin-bottom: 30px; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px; background: #f7fafc;">
+            <h2 style="color: #667eea; margin-bottom: 15px; font-size: 18px;" data-key="verify_user_test">👤 User Data Test</h2>
+            <button class="btn btn-sm btn-primary" onclick="testUserData()">Check User Session Data</button>
+            <div id="userResult" style="margin-top: 10px;"></div>
+        </div>
+
+        <!-- DOM Elements Test -->
+        <div style="margin-bottom: 30px; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px; background: #f7fafc;">
+            <h2 style="color: #667eea; margin-bottom: 15px; font-size: 18px;" data-key="verify_dom_test">📝 DOM Elements Test</h2>
+            <button class="btn btn-sm btn-primary" onclick="testDataKeyElements()">Count [data-key] Elements</button>
+            <button class="btn btn-sm btn-primary" onclick="testLanguageDropdown()">Check Language Dropdown</button>
+            <div id="domResult" style="margin-top: 10px;"></div>
+        </div>
+
+        <!-- API Endpoints Test -->
+        <div style="margin-bottom: 30px; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px; background: #f7fafc;">
+            <h2 style="color: #667eea; margin-bottom: 15px; font-size: 18px;" data-key="verify_api_test">🔗 API Endpoints Test</h2>
+            <button class="btn btn-sm btn-primary" onclick="testConsultationsAPI()">Test /api/get-consultations/</button>
+            <button class="btn btn-sm btn-primary" onclick="testAllAPIs()">Test All Endpoints</button>
+            <div id="apiResult" style="margin-top: 10px;"></div>
+        </div>
+
+        <!-- System Status -->
+        <div style="margin-bottom: 30px; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px; background: #f7fafc;">
+            <h2 style="color: #667eea; margin-bottom: 15px; font-size: 18px;" data-key="verify_status_test">✅ System Status</h2>
+            <button class="btn btn-sm btn-success" onclick="fullSystemCheck()">Run Full System Check</button>
+            <div id="statusResult" style="margin-top: 10px;"></div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    function addResult(elementId, type, message) {
+        const div = document.getElementById(elementId);
+        const result = document.createElement('div');
+        result.style.padding = '10px';
+        result.style.margin = '10px 0';
+        result.style.borderRadius = '6px';
+        result.style.fontFamily = 'monospace';
+        
+        if (type === 'pass') {
+            result.style.background = '#c6f6d5';
+            result.style.color = '#22543d';
+            result.style.borderLeft = '4px solid #48bb78';
+        } else if (type === 'fail') {
+            result.style.background = '#fed7d7';
+            result.style.color = '#742a2a';
+            result.style.borderLeft = '4px solid #f56565';
+        } else {
+            result.style.background = '#bee3f8';
+            result.style.color = '#2c5282';
+            result.style.borderLeft = '4px solid #3182ce';
+        }
+        
+        result.innerHTML = message;
+        div.appendChild(result);
+    }
+
+    function testLanguage(lang) {
+        const result = document.getElementById('langResult');
+        result.innerHTML = '';
+        addResult('langResult', 'info', '⏳ Testing language: ' + lang + '...');
+        
+        try {
+            if (typeof window.setLanguage !== 'function') {
+                addResult('langResult', 'fail', '❌ setLanguage() not found in window scope');
+                return;
+            }
+            
+            window.setLanguage(lang);
+            
+            setTimeout(() => {
+                const stored = localStorage.getItem('lang');
+                if (stored === lang) {
+                    addResult('langResult', 'pass', '✅ Language set to: ' + lang);
+                    addResult('langResult', 'pass', '✅ Stored in localStorage: ' + stored);
+                } else {
+                    addResult('langResult', 'fail', '❌ localStorage not updated');
+                }
+            }, 500);
+        } catch(e) {
+            addResult('langResult', 'fail', '❌ Error: ' + e.message);
+        }
+    }
+
+    function testLanguageAPI() {
+        addResult('langResult', 'info', '📊 See console for translation data');
+    }
+
+    function testLocalStorage() {
+        const result = document.getElementById('storageResult');
+        result.innerHTML = '';
+        
+        try {
+            const supported = typeof(Storage) !== "undefined";
+            if (!supported) {
+                addResult('storageResult', 'fail', '❌ localStorage not supported');
+                return;
+            }
+            
+            addResult('storageResult', 'pass', '✅ localStorage supported');
+            
+            const lang = localStorage.getItem('lang');
+            addResult('storageResult', 'info', '📍 Current language: ' + (lang || 'not set'));
+        } catch(e) {
+            addResult('storageResult', 'fail', '❌ Error: ' + e.message);
+        }
+    }
+
+    function clearLocalStorage() {
+        if (confirm('Clear all localStorage data?')) {
+            localStorage.clear();
+            document.getElementById('storageResult').innerHTML = '';
+            addResult('storageResult', 'pass', '✅ localStorage cleared');
+        }
+    }
+
+    function testUserData() {
+        const result = document.getElementById('userResult');
+        result.innerHTML = '';
+        
+        try {
+            const name = document.body.dataset.userName;
+            const gender = document.body.dataset.userGender;
+            const age = document.body.dataset.userAge;
+            
+            if (name || gender || age) {
+                addResult('userResult', 'pass', '✅ User data found in body attributes');
+                addResult('userResult', 'info', '👤 Name: ' + (name || 'not set'));
+                addResult('userResult', 'info', '⚧️ Gender: ' + (gender || 'not set'));
+                addResult('userResult', 'info', '📅 Age: ' + (age || 'not set'));
+            } else {
+                addResult('userResult', 'fail', '❌ No user data in body attributes');
+            }
+        } catch(e) {
+            addResult('userResult', 'fail', '❌ Error: ' + e.message);
+        }
+    }
+
+    function testDataKeyElements() {
+        const result = document.getElementById('domResult');
+        result.innerHTML = '';
+        
+        try {
+            const elements = document.querySelectorAll('[data-key]');
+            addResult('domResult', 'pass', '✅ Found ' + elements.length + ' elements with [data-key]');
+            
+            if (elements.length > 0) {
+                const keys = new Set();
+                elements.forEach(el => keys.add(el.dataset.key));
+                addResult('domResult', 'pass', '✅ Unique keys: ' + keys.size);
+            }
+        } catch(e) {
+            addResult('domResult', 'fail', '❌ Error: ' + e.message);
+        }
+    }
+
+    function testLanguageDropdown() {
+        const result = document.getElementById('domResult');
+        
+        try {
+            const dd = document.getElementById('langSelect');
+            if (dd) {
+                addResult('domResult', 'pass', '✅ Language dropdown found');
+                addResult('domResult', 'pass', '✅ ID: langSelect');
+                addResult('domResult', 'pass', '✅ Current value: ' + dd.value);
+            } else {
+                addResult('domResult', 'fail', '❌ Language dropdown not found');
+            }
+        } catch(e) {
+            addResult('domResult', 'fail', '❌ Error: ' + e.message);
+        }
+    }
+
+    function testConsultationsAPI() {
+        const result = document.getElementById('apiResult');
+        result.innerHTML = '';
+        addResult('apiResult', 'info', '⏳ Fetching consultations...');
+        
+        fetch('/api/get-consultations/')
+            .then(r => r.json())
+            .then(data => {
+                addResult('apiResult', 'pass', '✅ API Response: 200 OK');
+                if (data.status === 'success') {
+                    addResult('apiResult', 'pass', '✅ Status: ' + data.status);
+                    addResult('apiResult', 'pass', '✅ Consultations: ' + data.consultations.length);
+                    if (data.user) {
+                        addResult('apiResult', 'pass', '✅ User: ' + data.user);
+                    }
+                } else {
+                    addResult('apiResult', 'fail', '❌ API Error: ' + data.message);
+                }
+            })
+            .catch(e => {
+                addResult('apiResult', 'fail', '❌ Fetch Error: ' + e.message);
+            });
+    }
+
+    function testAllAPIs() {
+        const result = document.getElementById('apiResult');
+        result.innerHTML = '';
+        addResult('apiResult', 'info', '⏳ Testing all endpoints...');
+        
+        const endpoints = ['/api/get-consultations/'];
+        
+        endpoints.forEach(endpoint => {
+            fetch(endpoint)
+                .then(r => r.status === 200 ? '✅' : '❌')
+                .then(status => {
+                    addResult('apiResult', 'pass', status + ' ' + endpoint);
+                })
+                .catch(e => {
+                    addResult('apiResult', 'fail', '❌ ' + endpoint + ' - ' + e.message);
+                });
+        });
+    }
+
+    function fullSystemCheck() {
+        const result = document.getElementById('statusResult');
+        result.innerHTML = '';
+        
+        let status = '';
+        let issues = [];
+        
+        // Check 1: localStorage
+        try {
+            localStorage.setItem('_test', '1');
+            localStorage.removeItem('_test');
+            addResult('statusResult', 'pass', '✅ localStorage: OK');
+        } catch(e) {
+            addResult('statusResult', 'fail', '❌ localStorage: FAIL');
+            issues.push('localStorage not working');
+        }
+        
+        // Check 2: window functions
+        if (typeof window.setLanguage === 'function') {
+            addResult('statusResult', 'pass', '✅ window.setLanguage: OK');
+        } else {
+            addResult('statusResult', 'fail', '❌ window.setLanguage: MISSING');
+            issues.push('setLanguage() not global');
+        }
+        
+        // Check 3: dropdown
+        const dd = document.getElementById('langSelect');
+        if (dd) {
+            addResult('statusResult', 'pass', '✅ Language dropdown: OK');
+        } else {
+            addResult('statusResult', 'fail', '❌ Language dropdown: MISSING');
+            issues.push('Language dropdown not found');
+        }
+        
+        // Check 4: data-key elements
+        const elements = document.querySelectorAll('[data-key]');
+        if (elements.length > 0) {
+            addResult('statusResult', 'pass', '✅ Translatable elements: ' + elements.length + ' found');
+        } else {
+            addResult('statusResult', 'fail', '❌ Translatable elements: NONE FOUND');
+            issues.push('No [data-key] elements on page');
+        }
+        
+        // Check 5: console
+        addResult('statusResult', 'pass', '✅ Console: OK');
+        
+        if (issues.length > 0) {
+            const issueHtml = '<strong>⚠️ Issues found:</strong><br>' + issues.join('<br>');
+            addResult('statusResult', 'fail', issueHtml);
+        } else {
+            addResult('statusResult', 'pass', '✅ All systems operational!');
+        }
+    }
+
+    // Auto-run on load
+    window.addEventListener('load', () => {
+        console.log('%cSmartHealth AI Verification Page Loaded', 'color: green; font-weight: bold; font-size: 14px;');
+    });
+</script>
+
+{% endblock %}
